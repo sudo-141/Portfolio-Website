@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { LiquidGlassCard } from './LiquidGlassCard';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
     const [showHeader, setShowHeader] = useState(true);
-    const lastScrollY = useRef(0);
+    const lastScrollY = React.useRef(0);
     const location = useLocation();
 
     // Smart Scroll Logic
-    useEffect(() => {
+    React.useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
             if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
@@ -24,14 +25,21 @@ const Navbar = () => {
 
     // Helper for link styles - Matches original design with active state support
     const getLinkClasses = (path) => {
-        const base = "text-sm font-medium hover:text-primary active:text-primary transition-colors";
+        const base = "text-sm font-medium hover:text-primary active:text-primary transition-colors relative z-30";
         return location.pathname === path ? `${base} text-primary` : base;
     };
 
     return (
         <header className={`fixed top-0 left-0 right-0 z-50 flex justify-center py-6 px-4 transition-transform duration-300 ${showHeader ? 'translate-y-0' : '-translate-y-full'}`}>
-            <nav className="glass bg-white/10 dark:bg-black/20 flex items-center gap-4 md:gap-8 px-4 md:px-8 py-3 rounded-full border border-white/10 relative overflow-x-auto max-w-full scrollbar-hide">
-                <div className="flex items-center gap-2 flex-shrink-0">
+            <LiquidGlassCard
+              className="flex items-center gap-4 md:gap-8 px-4 md:px-8 py-3 relative overflow-x-auto max-w-full scrollbar-hide text-white"
+              blurIntensity="xl"
+              glowIntensity="sm"
+              shadowIntensity="md"
+              borderRadius="9999px"
+              draggable={false}
+            >
+                <div className="flex items-center gap-2 flex-shrink-0 relative z-30">
                     <Link to="/" className="size-6 text-primary">
                         <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -41,15 +49,14 @@ const Navbar = () => {
                     </Link>
                 </div>
 
-                {/* Desktop Menu - Always Visible */}
-                <div className="flex items-center gap-4 md:gap-8 flex-shrink-0">
+                <div className="flex items-center gap-4 md:gap-8 flex-shrink-0 relative z-30">
                     <Link className={getLinkClasses("/")} to="/">Home</Link>
                     <Link className={getLinkClasses("/work")} to="/work">Work</Link>
                     <Link className={getLinkClasses("/tech")} to="/tech">Tech</Link>
-                    <Link className={getLinkClasses("/contact")} to="/contact">Contact</Link>
                     <Link className={getLinkClasses("/education")} to="/education">Education</Link>
+                    <Link className={getLinkClasses("/contact")} to="/contact">Contact</Link>
                 </div>
-            </nav>
+            </LiquidGlassCard>
         </header>
     );
 };

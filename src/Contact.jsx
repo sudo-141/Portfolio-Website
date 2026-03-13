@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import { LiquidGlassCard } from './components/LiquidGlassCard';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import emailjs from '@emailjs/browser';
@@ -8,6 +9,15 @@ const Contact = () => {
     // const [showHeader, setShowHeader] = useState(true);
     // const lastScrollY = useRef(0);
     const form = useRef();
+
+    const [alert, setAlert] = useState(null);
+
+    const showAlert = (message, type = 'success') => {
+        setAlert({ message, type });
+        setTimeout(() => {
+            setAlert(null);
+        }, 5000);
+    };
 
     const sendEmail = (e) => {
         e.preventDefault();
@@ -19,11 +29,11 @@ const Contact = () => {
             })
             .then(
                 () => {
-                    alert('Message Sent Successfully!');
+                    showAlert('Message Sent Successfully!', 'success');
                     e.target.reset();
                 },
                 (error) => {
-                    alert('Failed to send message. Please try again.');
+                    showAlert('Failed to send message. Please try again.', 'error');
                     console.error('FAILED...', error.text);
                 },
             );
@@ -129,6 +139,54 @@ const Contact = () => {
                     backdrop-filter: blur(8px);
                     -webkit-backdrop-filter: blur(8px);
                     border: 1px solid rgba(255, 255, 255, 0.1);
+                }
+
+                @keyframes tada {
+                    0% { transform: scale(1); }
+                    10%, 20% { transform: scale(0.9) rotate(-3deg); }
+                    30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
+                    40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+                    100% { transform: scale(1) rotate(0); }
+                }
+
+                .tada-animation {
+                    display: inline-block;
+                    animation: tada 1s ease-in-out infinite;
+                    animation-delay: 1s; /* No, this delays start, not between iterations */
+                }
+
+                /* To implement pause between iterations with pure CSS for infinite animation, 
+                   we usually adjust keyframes to have idle time. 
+                   If user wants 1s shake, 1s pause -> total 2s. 
+                   Shake happens 0-50%. Pause 50-100%. */
+                   
+                @keyframes tada-interval {
+                    0% { transform: scale(1); }
+                    5%, 10% { transform: scale(0.9) rotate(-3deg); }
+                    15%, 25%, 35%, 45% { transform: scale(1.1) rotate(3deg); }
+                    20%, 30%, 40% { transform: scale(1.1) rotate(-3deg); }
+                    50% { transform: scale(1) rotate(0); }
+                    100% { transform: scale(1); }
+                }
+
+                @keyframes wiggle-interval {
+                    0% { transform: rotate(0deg); }
+                    10% { transform: rotate(-10deg); }
+                    20% { transform: rotate(10deg); }
+                    30% { transform: rotate(-10deg); }
+                    40% { transform: rotate(10deg); }
+                    50% { transform: rotate(0deg); }
+                    100% { transform: rotate(0deg); }
+                }
+
+                .wiggle-animation {
+                    display: inline-block;
+                    animation: wiggle-interval 2s ease-in-out infinite;
+                }
+
+                .tada-interval {
+                    display: inline-block;
+                    animation: tada-interval 2s ease-in-out infinite;
                 }
 
                 .glass-card {
@@ -250,6 +308,21 @@ const Contact = () => {
                     100% { filter: drop-shadow(0 0 2px rgba(37, 106, 244, 0.9)) drop-shadow(0 0 4px rgba(37, 106, 244, 0.5)); transform: scale(1); }
                 }
 
+                .wiggle-animation {
+                    display: inline-block;
+                    animation: wiggle-interval 2.5s infinite ease-in-out;
+                }
+
+                @keyframes wiggle-interval {
+                    0%, 100% { transform: rotate(0deg); }
+                    10% { transform: rotate(-5deg); }
+                    20% { transform: rotate(5deg); }
+                    30% { transform: rotate(-5deg); }
+                    40% { transform: rotate(5deg); }
+                    50% { transform: rotate(0deg); }
+                    /* Pause for 1s (50% of 4s) */
+                }
+
                 .cursor-cyber {
                     animation: cyber-glow 3s ease-in-out infinite;
                 }
@@ -289,8 +362,28 @@ const Contact = () => {
                 }
             `}</style>
 
-            <div className="bg-background-dark font-display text-white min-h-screen relative overflow-x-hidden">
+            <div className="bg-transparent font-display text-white min-h-screen relative overflow-x-hidden">
                 <Navbar />
+
+                {alert && (
+                    <div className="fixed top-24 right-5 z-50 animate-bounce-in">
+                        <LiquidGlassCard draggable={false} className={` p-4 rounded-xl border flex items-center gap-4 shadow-2xl ${alert.type === 'success' ? 'border-primary/50' : 'border-red-500/50'}`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${alert.type === 'success' ? 'bg-primary/20 text-primary' : 'bg-red-500/20 text-red-500'}`}>
+                                <span className="material-symbols-outlined">
+                                    {alert.type === 'success' ? 'check_circle' : 'error'}
+                                </span>
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-white">{alert.type === 'success' ? 'Success' : 'Error'}</h4>
+                                <p className="text-sm text-slate-300">{alert.message}</p>
+                            </div>
+                            <button onClick={() => setAlert(null)} className="ml-4 text-slate-400 hover:text-white">
+                                <span className="material-symbols-outlined text-sm">close</span>
+                            </button>
+                        </LiquidGlassCard>
+                    </div>
+                )}
+
                 <div id="custom-cursor" className="fixed top-0 left-0 z-[9999] pointer-events-none will-change-transform"
                     style={{ transform: 'translate(-100px, -100px)' }}>
                     <img src="https://img.icons8.com/?size=100&id=DzDNJborQlTB&format=png&color=ffffff"
@@ -313,13 +406,13 @@ const Contact = () => {
                     <div className="mb-16">
                         <span className="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Get in touch</span>
                         <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-6">Let's <span
-                            className="text-primary">Communicate</span>.</h1>
+                            className="text-primary wiggle-animation">Communicate</span>.</h1>
                         <p className="text-slate-400 text-lg max-w-xl">Currently open to selective freelance projects and technical
-                            partnerships for 2024.</p>
+                            partnerships for 2026.</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 grid-rows-none md:grid-rows-2 gap-6">
-                        <div className="md:col-span-4 lg:col-span-3 lg:row-span-2 glass-card rounded-2xl p-8 flex flex-col justify-between">
+                        <LiquidGlassCard draggable={false} className="md:col-span-4 lg:col-span-3 lg:row-span-2  rounded-2xl p-8 flex flex-col justify-between">
                             <div>
                                 <h2 className="text-2xl font-bold mb-6">Send a message</h2>
                                 <form ref={form} onSubmit={sendEmail} className="space-y-4">
@@ -327,55 +420,65 @@ const Contact = () => {
                                         <div className="space-y-1.5">
                                             <label
                                                 className="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Name</label>
-                                            <input
-                                                name="user_name"
-                                                className="w-full bg-input-bg border-white/5 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-colors text-white"
-                                                placeholder="John Doe" type="text" required />
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="rounded-xl border border-white/5 hover:border-primary/50 focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(37,106,244,0.3)] transition-all overflow-hidden flex">
+                                                <input
+                                                    name="user_name"
+                                                    className="block w-full bg-transparent border-none px-4 py-3 focus:outline-none focus:ring-0 text-white placeholder:text-slate-600"
+                                                    placeholder="John Doe" type="text" required />
+                                            </LiquidGlassCard>
                                         </div>
                                         <div className="space-y-1.5">
                                             <label
                                                 className="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Email</label>
-                                            <input
-                                                name="user_email"
-                                                className="w-full bg-input-bg border-white/5 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-colors text-white placeholder:text-slate-600"
-                                                placeholder="john@example.com" type="email" required />
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="rounded-xl border border-white/5 hover:border-primary/50 focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(37,106,244,0.3)] transition-all overflow-hidden flex">
+                                                <input
+                                                    name="user_email"
+                                                    className="block w-full bg-transparent border-none px-4 py-3 focus:outline-none focus:ring-0 text-white placeholder:text-slate-600"
+                                                    placeholder="john@example.com" type="email" required />
+                                            </LiquidGlassCard>
                                         </div>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label
                                             className="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Subject</label>
-                                        <select
-                                            name="subject"
-                                            className="w-full bg-input-bg border-white/5 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-colors text-white">
-                                            <option className="bg-zinc-900" value="Project Inquiry">Project Inquiry</option>
-                                            <option className="bg-zinc-900" value="General Discussion">General Discussion</option>
-                                            <option className="bg-zinc-900" value="Job Opportunity">Job Opportunity</option>
-                                        </select>
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="rounded-xl border border-white/5 hover:border-primary/50 focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(37,106,244,0.3)] transition-all overflow-hidden flex">
+                                            <select
+                                                name="subject"
+                                                className="block w-full bg-transparent border-none px-4 py-3 focus:outline-none focus:ring-0 text-white appearance-none cursor-pointer">
+                                                <option className="bg-zinc-900" value="Project Inquiry">Project Inquiry</option>
+                                                <option className="bg-zinc-900" value="General Discussion">General Discussion</option>
+                                                <option className="bg-zinc-900" value="Job Opportunity">Job Opportunity</option>
+                                            </select>
+                                        </LiquidGlassCard>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label
                                             className="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Message</label>
-                                        <textarea
-                                            name="message"
-                                            className="w-full bg-input-bg border-white/5 rounded-xl px-4 py-3 focus:border-primary focus:ring-0 transition-colors text-white placeholder:text-slate-600 resize-none"
-                                            placeholder="Tell me about your idea..." rows="4" required></textarea>
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="rounded-xl border border-white/5 hover:border-primary/50 focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(37,106,244,0.3)] transition-all overflow-hidden flex">
+                                            <textarea
+                                                name="message"
+                                                className="block w-full bg-transparent border-none px-4 py-3 focus:outline-none focus:ring-0 text-white placeholder:text-slate-600 resize-none"
+                                                placeholder="Tell me about your idea..." rows="4" required></textarea>
+                                        </LiquidGlassCard>
                                     </div>
-                                    <button
-                                        className="w-full bg-primary py-4 rounded-xl font-bold glow-button text-white flex items-center justify-center gap-2 mt-4 transition-all duration-300 hover:bg-[#1a5ce6] hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/40 active:scale-95"
+                                    <LiquidGlassCard
+                                        as="button"
+                                        draggable={false}
+                                        className="w-full bg-primary py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 mt-4 transition-all duration-300 hover:bg-[#1a5ce6] hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/40 active:scale-95"
                                         type="submit">
                                         SEND MESSAGE
                                         <img src="https://img.icons8.com/?size=25&id=0prg0S64vdOO&format=png&color=000000" alt="send"
                                             className="material-symbols-outlined text-sm" />
-                                    </button>
+                                    </LiquidGlassCard>
                                 </form>
                             </div>
-                        </div>
-                        <div className="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-6 flex flex-col group">
+                        </LiquidGlassCard>
+                        <LiquidGlassCard draggable={false} className="md:col-span-2 lg:col-span-3  rounded-2xl p-6 flex flex-col group">
                             <div className="flex items-center justify-between mb-8">
                                 <h3 className="text-lg font-bold transition-colors duration-500 group-hover:text-purple-400">Socials</h3>
                             </div>
                             <div className="grid grid-cols-2 gap-4 flex-1">
-                                <a className="group relative flex flex-col items-center justify-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer hover:-translate-y-1"
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" as="a" className="group relative flex flex-col items-center justify-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer hover:-translate-y-1"
                                     href="https://www.linkedin.com/in/prasad-mahamuni-8ab9a1286/">
                                     <div
                                         className="size-14 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -386,8 +489,8 @@ const Contact = () => {
                                         </svg>
                                     </div>
                                     <span className="text-sm font-medium text-slate-300 group-hover:text-primary transition-colors">LinkedIn</span>
-                                </a>
-                                <a className="group relative flex flex-col items-center justify-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer hover:-translate-y-1"
+                                </LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" as="a" className="group relative flex flex-col items-center justify-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer hover:-translate-y-1"
                                     href="https://github.com/sudo-141/">
                                     <div
                                         className="size-14 bg-white/10 rounded-full flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -398,45 +501,44 @@ const Contact = () => {
                                         </svg>
                                     </div>
                                     <span className="text-sm font-medium text-slate-300 group-hover:text-primary transition-colors">GitHub</span>
-                                </a>
+                                </LiquidGlassCard>
                             </div>
-                        </div>
+                        </LiquidGlassCard>
 
-                        <div
-                            className="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-6 flex flex-col justify-center items-center text-center group">
+                        <LiquidGlassCard draggable={false}
+                            className="md:col-span-2 lg:col-span-3 rounded-2xl p-6 flex flex-col justify-center items-center text-center group">
                             <div className="size-12 rounded-full bg-green-500/20 flex items-center justify-center mb-4 ">
                                 <div className="size-4 bg-green-500 rounded-full pulse-green"></div>
                             </div>
                             <h3 className="font-bold text-xl mb-1 transition-colors duration-500 group-hover:text-purple-400">Availability</h3>
                             <p className="text-slate-400 text-sm">Available for work</p>
-                        </div>
+                        </LiquidGlassCard>
                     </div>
                     <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <a href="mailto:prasadmahamuni2305@gmail.com"
-                            className="group block glass-card rounded-2xl p-6 transition-all duration-500 ease-out border border-white/5 
-          hover:-translate-y-2 hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/10 cursor-pointer text-decoration-none">
+                        <LiquidGlassCard glowIntensity="sm" shadowIntensity="sm" as="div" draggable={false}
+                            className="group block rounded-2xl p-6 transition-all duration-500 ease-out border border-transparent 
+          hover:-translate-y-2 hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/10 cursor-default text-decoration-none">
 
                             <div className="flex items-center gap-6">
                                 <div
                                     className="size-14 shrink-0 rounded-xl bg-purple-500/10 flex items-center justify-center 
                     transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-purple-500/20">
 
-                                    <img src="https://img.icons8.com/?size=100&id=nQ4dZIRCI0nW&format=png&color=FFFFFF" alt="mail"
-                                        className="w-6 h-6 object-contain transition-transform duration-500 group-hover:scale-110" />
+                                    <img src="https://img.icons8.com/?size=100&id=8XtKfgl5PYji&format=png&color=000000" alt="mail"
+                                        className="w-8 h-8 object-contain transition-transform duration-500 group-hover:scale-110" />
                                 </div>
 
                                 <div>
-                                    <div
-                                        className="text-xs font-bold text-slate-500 uppercase tracking-widest transition-colors duration-500 group-hover:text-purple-400">
-                                        Email Me
+                                    <div className="text-xs font-bold text-slate-500 uppercase tracking-widest transition-colors duration-500 group-hover:text-purple-400 mb-1">
+                                        Specialization
                                     </div>
-                                    <div className="text-xl font-bold break-all text-white">
-                                        prasadmahamuni2305@gmail.com
+                                    <div className="text-xl font-bold text-white">
+                                        Frontend Web Developer
                                     </div>
                                 </div>
                             </div>
-                        </a>
-                        <div className="glass-card rounded-2xl p-6 flex items-center gap-6 group">
+                        </LiquidGlassCard>
+                        <LiquidGlassCard glowIntensity="sm" shadowIntensity="sm" draggable={false} className=" rounded-2xl p-6 flex items-center gap-6 group">
                             <div className="size-14 shrink-0 rounded-full border-2 border-white/20 relative bg-black/20">
                                 <div className="absolute inset-0 flex items-center justify-center">
                                     <div className="size-1 rounded-full bg-white z-40"></div>
@@ -457,12 +559,12 @@ const Contact = () => {
                                 </div>
                                 <div id="digital-clock" className="text-xl font-bold tracking-tight text-white">00:00 AM</div>
                             </div>
-                        </div>
+                        </LiquidGlassCard>
                     </div>
                 </main>
                 <footer className="py-12 px-6 border-t border-white/5">
                     <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-                        <p className="text-slate-500 text-sm text-center md:text-left">© 2024 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
+                        <p className="text-slate-500 text-sm text-center md:text-left">© 2026 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
                         <div className="flex gap-6 text-slate-500 text-sm">
                             <a className="hover:text-white transition-colors" href="https://www.linkedin.com/in/prasad-mahamuni-8ab9a1286/">LinkedIn</a>
                             <a className="hover:text-white transition-colors" href="https://github.com/sudo-141/">GitHub</a>

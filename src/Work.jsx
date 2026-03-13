@@ -1,3 +1,4 @@
+import { LiquidGlassCard } from './components/LiquidGlassCard';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -51,7 +52,7 @@ const Work = () => {
     // Removed the scroll useEffect logic here, as it's now in the Navbar component
 
     return (
-        <div className="bg-background-dark bg-gradient-charcoal font-display text-slate-300 min-h-screen relative overflow-x-hidden">
+        <div className="bg-transparent bg-gradient-charcoal font-display text-slate-300 min-h-screen relative overflow-x-hidden">
             <Navbar />
             <style>{`
             /* Base & Typography */
@@ -142,6 +143,22 @@ const Work = () => {
                 }
             }
     
+            @keyframes fadeInRight {
+                from {
+                    opacity: 0;
+                    transform: translate3d(100%, 0, 0);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            .fade-in-right {
+                display: inline-block;
+                animation: fadeInRight 1s ease-out forwards;
+            }
+
             .reveal-container {
                 position: relative;
                 overflow: hidden;
@@ -247,87 +264,130 @@ const Work = () => {
             {/* Top Navigation Bar - Replaced by Navbar component */}
             <main className="max-w-[1400px] mx-auto pt-32 pb-24 px-6">
                 <div className="mb-16">
-                    <h1 className="text-white text-6xl md:text-8xl font-black tracking-tighter mb-4">My Work Projects</h1>
+                    <h1 className="text-white text-6xl md:text-8xl font-black tracking-tighter mb-4"><span className="fade-in-right">My Work Projects</span></h1>
                     <p className="text-slate-400 text-xl max-w-2xl">A curated collection of digital products and visual experiences
                         crafted with precision and passion.</p>
                 </div>
 
                 {/* Library Management System Card */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                    <div className="md:col-span-8 glass-card rounded-2xl overflow-hidden group relative flex flex-col">
-                        <div className="relative h-[400px] w-full bg-slate-900 flex items-center justify-center p-12">
+                    <LiquidGlassCard draggable={false} className="md:col-span-8  rounded-2xl overflow-hidden group relative flex flex-col">
+                        <div className="relative h-[400px] w-full bg-transparent flex items-center justify-center p-12">
                             <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
                             <div
-                                className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass">
+                                className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass transform group-hover:scale-105 transition-transform duration-500">
                                 <div className="absolute inset-0 bg-cover bg-center"
                                     style={{ backgroundImage: 'url("/Library.png")' }}>
                                 </div>
                             </div>
                         </div>
-                        <div className="p-8 flex flex-col md:flex-row justify-between items-end gap-6">
+                        <div className="p-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                             <div className="flex-1">
                                 <div className="flex flex-wrap gap-2 mb-4">
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">HTML</span>
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Tailwind CSS</span>
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">React</span>
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Node.js</span>
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Express.js</span>
-                                    <span
-                                        className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">MongoDB Atlas</span>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">HTML</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Tailwind CSS</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">React</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Node.js</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Express.js</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">MongoDB Atlas</LiquidGlassCard>
 
                                 </div>
                                 <h2 className="text-white text-3xl font-bold mb-2">School Library Management System</h2>
                                 <p className="text-slate-400 max-w-lg">A School Level Libray Management System for Efficiently
                                     Managing Books.</p>
                             </div>
-                            <a
-                                className="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:translate-y-[-2px] transition-all" href="https://github.com/sudo-141">
-                                View Case Study
-                                <img src="https://api.iconify.design/flat-color-icons:right.svg" alt="arrow_forward" className="w-6 h-6 object-contain" />
+                            <a href="https://github.com/sudo-141" className="hover:translate-y-[-2px] transition-all">
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="bg-primary/20 border border-primary/50 backdrop-blur-md text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                                    View Case Study
+                                    <img src="https://api.iconify.design/flat-color-icons:right.svg" alt="arrow_forward" className="w-6 h-6 object-contain" />
+                                </LiquidGlassCard>
                             </a>
                         </div>
-                    </div>
+                    </LiquidGlassCard>
 
-                    {/* SubTracker App Card */}
-                    <div className="md:col-span-4 glass-card rounded-2xl overflow-hidden group relative flex flex-col">
-                        <div className="relative h-[400px] w-full bg-[#1e1b4b] flex items-center justify-center p-8">
+                    {/* Restaurant Website Card */}
+                    <LiquidGlassCard draggable={false} className="md:col-span-4  rounded-2xl overflow-hidden group relative flex flex-col">
+                        <div className="relative h-[400px] w-full bg-transparent flex items-center justify-center p-8">
                             <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent"></div>
                             <div
                                 className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass transform group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                                <img src="/Subs.png" alt="SubTracker" className="w-full h-full object-contain rounded-xl" />
+                                <img src="/Restaurant.jpeg" alt="Restaurant Website" className="w-full h-full object-contain rounded-xl" />
                             </div>
                         </div>
                         <div className="p-8 flex-1 flex flex-col">
                             <div className="flex flex-wrap gap-2 mb-4">
-                                <span
-                                    className="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-bold uppercase tracking-wider">Android</span>
-                                <span
-                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Kotlin</span>
-                                <span
-                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Capacitor</span>
-                                <span
-                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Supabase</span>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-bold uppercase tracking-wider">HTML</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Tailwind CSS</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">JavaScript</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">React</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Node.js</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Express.js</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Supabase</LiquidGlassCard>
 
                             </div>
-                            <h2 className="text-white text-2xl font-bold mb-2">SubTracker</h2>
-                            <p className="text-slate-400 mb-6">A Subscription Tracker ...In Development</p>
+                            <h2 className="text-white text-2xl font-bold mb-2">Restaurant Website</h2>
+                            <p className="text-slate-400 mb-6">A Modern Restaurant Website</p>
                             <div className="mt-auto">
-                                <button
-                                    className="w-full neon-glow-hover bg-white/5 border border-white/10 hover:border-accent-cyan/50 hover:bg-accent-cyan/10 text-white px-6 py-4 rounded-xl font-bold transition-all">
+                                <LiquidGlassCard as="button" draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                    className="w-full neon-glow-hover backdrop-blur-md bg-white/5 border border-white/10 hover:border-accent-cyan/50 hover:bg-accent-cyan/10 text-white px-6 py-4 rounded-xl font-bold transition-all">
                                     Coming Soon...
-                                </button>
+                                </LiquidGlassCard>
                             </div>
                         </div>
-                    </div>
+                    </LiquidGlassCard>
+                </div>
+
+                {/* Portfolio Website Card */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6">
+                    <LiquidGlassCard draggable={false} className="md:col-span-8  rounded-2xl overflow-hidden group relative flex flex-col">
+                        <div className="relative h-[400px] w-full bg-transparent flex items-center justify-center p-12">
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
+                            <div
+                                className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass transform group-hover:scale-105 transition-transform duration-500">
+                                <div className="absolute inset-0 bg-cover bg-center"
+                                    style={{ backgroundImage: 'url("/Portfolio.png")' }}>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="p-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                            <div className="flex-1">
+                                <div className="flex flex-wrap gap-2 mb-4">
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">HTML</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider">Tailwind CSS</LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                        className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider">React</LiquidGlassCard>
+
+                                </div>
+                                <h2 className="text-white text-3xl font-bold mb-2">Portfolio Website</h2>
+                                <p className="text-slate-400 max-w-lg">A personal portfolio website of mine to showcase my skills.</p>
+                            </div>
+                            <a href="https://github.com/sudo-141" className="hover:translate-y-[-2px] transition-all">
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="bg-primary/20 border border-primary/50 backdrop-blur-md text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                                    View Case Study
+                                    <img src="https://api.iconify.design/flat-color-icons:right.svg" alt="arrow_forward" className="w-6 h-6 object-contain" />
+                                </LiquidGlassCard>
+                            </a>
+                        </div>
+                    </LiquidGlassCard>
 
                     {/* Axium Corp Ltd */}
-                    <div className="md:col-span-4 glass-card rounded-2xl overflow-hidden group relative flex flex-col">
-                        <div className="relative h-[400px] w-full bg-[#1e1b4b] flex items-center justify-center p-8">
+                    <LiquidGlassCard draggable={false} className="md:col-span-4  rounded-2xl overflow-hidden group relative flex flex-col">
+                        <div className="relative h-[400px] w-full bg-transparent flex items-center justify-center p-8">
                             <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent"></div>
                             <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass transform group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
                                 <img src="/Axium.png" alt="Axium Global" className="w-full h-full object-contain rounded-xl" />
@@ -335,25 +395,28 @@ const Work = () => {
                         </div>
                         <div className="p-8 flex-1 flex flex-col">
                             <div className="flex flex-wrap gap-2 mb-4">
-                                <span className="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-bold uppercase tracking-wider">Freelance</span>
-                                <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Web Design</span>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-bold uppercase tracking-wider">Freelance</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">Web Design</LiquidGlassCard>
                             </div>
                             <h2 className="text-white text-2xl font-bold mb-2">Axium Corp Ltd</h2>
                             <p className="text-slate-400 mb-6">Corporate website development and design.</p>
                             <div className="mt-auto">
-                                <button className="w-full neon-glow-hover bg-white/5 border border-white/10 hover:border-accent-cyan/50 hover:bg-accent-cyan/10 text-white px-6 py-4 rounded-xl font-bold transition-all">
+                                <LiquidGlassCard as="button" draggable={false} glowIntensity="sm" shadowIntensity="sm" className="w-full backdrop-blur-md neon-glow-hover bg-white/5 border border-white/10 hover:border-accent-cyan/50 hover:bg-accent-cyan/10 text-white px-6 py-4 rounded-xl font-bold transition-all text-center">
                                     Coming Soon...
-                                </button>
+                                </LiquidGlassCard>
                             </div>
                         </div>
-                    </div>
+                    </LiquidGlassCard>
+                </div>
 
+                {/* Academic Projects Card & More */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6">
                     {/* Academic Projects Card */}
-                    <div className="md:col-span-4 glass-card rounded-2xl overflow-hidden group relative flex flex-col">
-                        <div className="relative h-[300px] w-full bg-[#0c0c0c] flex items-center justify-center p-8">
+                    <LiquidGlassCard draggable={false} className="md:col-span-8  rounded-2xl overflow-hidden group relative flex flex-col">
+                        <div className="relative h-[300px] w-full bg-transparent flex items-center justify-center p-8">
                             <div className="absolute inset-0 bg-gradient-to-tr from-green-500/10 to-transparent"></div>
                             <div
-                                className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass">
+                                className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl glass transform group-hover:scale-105 transition-transform duration-500">
                                 <div className="absolute inset-0 bg-cover bg-center"
                                     style={{ backgroundImage: 'url("/Bike.jpeg")' }}>
                                 </div>
@@ -361,32 +424,32 @@ const Work = () => {
                         </div>
                         <div className="p-8 flex flex-col">
                             <div className="flex flex-wrap gap-2 mb-4">
-                                <span
-                                    className="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-bold uppercase tracking-wider">Python</span>
-                                <span
-                                    className="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wider">YOLO</span>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" flex
+                                    className="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-bold uppercase tracking-wider">Python</LiquidGlassCard>
+                                <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" flex
+                                    className="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wider">YOLO</LiquidGlassCard>
                             </div>
                             <h2 className="text-white text-2xl font-bold mb-2">Helmet and Number Plate Detection System</h2>
                             <p className="text-slate-400 mb-6">An automated system for detecting traffic violations using computer vision.</p>
-                            <a href="https://github.com/sudo-141/"
-                                className="self-start neon-glow-hover border border-accent-cyan text-accent-cyan hover:bg-accent-cyan hover:text-black px-6 py-3 rounded-xl font-bold transition-all">
+                            <LiquidGlassCard as="a" href="https://github.com/sudo-141/" draggable={false} glowIntensity="sm" shadowIntensity="sm"
+                                className="self-start neon-glow-hover backdrop-blur-md bg-white/5 border border-accent-cyan text-accent-cyan hover:bg-accent-cyan hover:text-black px-6 py-3 rounded-xl font-bold transition-all">
                                 View Details
-                            </a>
+                            </LiquidGlassCard>
                         </div>
-                    </div>
-                    <div className="md:col-span-4 glass-card rounded-2xl p-8 flex flex-col items-center justify-center text-center min-h-[300px] border-dashed border-2 border-white/10 hover:border-white/20 transition-colors">
+                    </LiquidGlassCard>
+                    <LiquidGlassCard draggable={false} className="md:col-span-4  rounded-2xl p-8 flex flex-col items-center justify-center text-center min-h-[300px] border-dashed border-2 border-white/10 hover:border-white/20 transition-colors">
                         <div className="rounded-full bg-white/5 p-6 mb-6">
                             <img src="https://img.icons8.com/?size=50&id=4VOj3K4fdVb2&format=png&color=ffffff" alt="SubTracker" className="w-full h-full object-contain rounded-xl" />
                         </div>
                         <h2 className="text-white text-2xl font-bold mb-2">Working on more projects...</h2>
                         <p className="text-slate-400">Stay tuned for upcoming innovative solutions.</p>
-                    </div>
+                    </LiquidGlassCard>
                 </div>
 
             </main>
             <footer className="py-12 px-6 border-t border-white/5">
                 <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-                    <p className="text-slate-500 text-sm text-center md:text-left">© 2024 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
+                    <p className="text-slate-500 text-sm text-center md:text-left">© 2026 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
                     <div className="flex gap-6 text-slate-500 text-sm">
                         <a className="hover:text-white transition-colors" href="https://www.linkedin.com/in/prasad-mahamuni-8ab9a1286/">LinkedIn</a>
                         <a className="hover:text-white transition-colors" href="https://github.com/sudo-141/">GitHub</a>

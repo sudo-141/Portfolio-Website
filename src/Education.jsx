@@ -1,3 +1,4 @@
+import { LiquidGlassCard } from './components/LiquidGlassCard';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -166,7 +167,23 @@ const Education = () => {
                     }
                 }
 
-                .reveal-container {
+            @keyframes fadeInDown {
+                from {
+                    opacity: 0;
+                    transform: translate3d(0, -100%, 0);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            .fade-in-down {
+                display: inline-block;
+                animation: fadeInDown 1s ease-out forwards;
+            }
+
+            .reveal-container {
                     position: relative;
                     overflow: hidden;
                     display: inline-flex;
@@ -284,7 +301,7 @@ const Education = () => {
                 }
             `}</style>
 
-            <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-300">
+            <div className="bg-transparent font-display text-white transition-colors duration-300">
                 <Navbar />
                 <div id="custom-cursor" className="fixed top-0 left-0 z-[9999] pointer-events-none will-change-transform"
                     style={{ transform: 'translate(-100px, -100px)' }}>
@@ -309,9 +326,9 @@ const Education = () => {
                     <div className="layout-content-container flex flex-col max-w-[1200px] flex-1">
                         {/* Page Heading */}
                         <div className="flex flex-col gap-3 p-4 mb-8">
-                            <h1 className="text-slate-900 dark:text-white text-5xl font-black leading-tight tracking-[-0.033em]">
-                                Academic Journey</h1>
-                            <p className="text-slate-500 dark:text-[#ae9bbb] text-lg font-normal max-w-2xl">A curated timeline
+                            <h1 className="text-white text-5xl font-black leading-tight tracking-[-0.033em]">
+                                <span className="fade-in-down">Academic Journey</span></h1>
+                            <p className="text-slate-400 text-lg font-normal max-w-2xl">A curated timeline
                                 of my educational milestones, specialized certifications, and key academic achievements.</p>
                         </div>
 
@@ -319,14 +336,14 @@ const Education = () => {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 grid-flow-dense">
 
                             {/* 1. Primary Education Card (Small) */}
-                            <div
-                                className="md:col-span-2 glass-card rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
+                            <LiquidGlassCard draggable={false}
+                                className="md:col-span-2 rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
                                 <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                                     <span className="material-symbols-outlined text-9xl">school</span>
                                 </div>
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-4 mb-6">
-                                        <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center p-2 shadow-lg">
+                                        <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-lg flex items-center justify-center p-2 shadow-lg shrink-0">
                                             <img alt="University Logo" className="w-full h-full object-contain"
                                                 data-alt="Official university crest logo"
                                                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi8x5cFI8Jcl80ZYKWZyGoXD60PKhvc_nmww&s" />
@@ -339,25 +356,25 @@ const Education = () => {
                                     </div>
                                     <div className="space-y-4">
                                         <div>
-                                            <h4 className="text-xl font-bold text-slate-800 dark:text-slate-100">SSC</h4>
-                                            <p className="text-slate-500 dark:text-[#ae9bbb]">Completed Secondary Education with a focus
+                                            <h4 className="text-xl font-bold text-white">SSC</h4>
+                                            <p className="text-slate-400">Completed Secondary Education with a focus
                                                 on Mathematics and Science.</p>
                                         </div>
                                         <div className="flex flex-wrap gap-4 text-sm font-medium">
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">calendar_today</span> 2019 - 2021
-                                            </span>
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            </LiquidGlassCard>
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">grade</span> Marks Obtained 85%
-                                            </span>
+                                            </LiquidGlassCard>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </LiquidGlassCard>
 
                             {/* 2. Secondary Education Card (Small) */}
-                            <div
-                                className="md:col-span-2 glass-card rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
+                            <LiquidGlassCard draggable={false}
+                                className="md:col-span-2 rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
                                 <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                                     <span className="material-symbols-outlined text-9xl">school</span>
                                 </div>
@@ -377,32 +394,32 @@ const Education = () => {
                                     </div>
                                     <div className="space-y-4">
                                         <div>
-                                            <h4 className="text-xl font-bold text-slate-800 dark:text-slate-100">Diploma in Computer
+                                            <h4 className="text-xl font-bold text-white">Diploma in Computer
                                                 Engineering</h4>
-                                            <p className="text-slate-500 dark:text-[#ae9bbb]">Successfully completed a 3-year Diploma in
+                                            <p className="text-slate-400">Successfully completed a 3-year Diploma in
                                                 Computer Engineering</p>
                                         </div>
                                         <div className="flex flex-wrap gap-4 text-sm font-medium">
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">calendar_today</span> 2021 - 2024
-                                            </span>
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            </LiquidGlassCard>
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">grade</span> Aggregate Marks 86.91%
-                                            </span>
+                                            </LiquidGlassCard>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </LiquidGlassCard>
 
                             {/* 3. Higher Education Card (Small) */}
-                            <div
-                                className="md:col-span-2 glass-card rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
+                            <LiquidGlassCard draggable={false}
+                                className="md:col-span-2 rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
                                 <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                                     <span className="material-symbols-outlined text-9xl">school</span>
                                 </div>
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-4 mb-6">
-                                        <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center p-2 shadow-lg">
+                                        <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-lg flex items-center justify-center p-2 shadow-lg shrink-0">
                                             <img alt="University Logo" className="w-full h-full object-contain"
                                                 data-alt="Official university crest logo"
                                                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb2Vj1LeBUIw7U6TReXL-MtEQkQXX2pMKQoQ&s" />
@@ -415,81 +432,81 @@ const Education = () => {
                                     </div>
                                     <div className="space-y-4">
                                         <div>
-                                            <h4 className="text-xl font-bold text-slate-800 dark:text-slate-100">Currently Pursuing a
-                                                Bachelor Degree in Engineering <br /> B.E Computer Engineering</h4>
-                                            <p className="text-slate-500 dark:text-[#ae9bbb]">Trying to Gain More Knowledge by Improving
+                                            <h4 className="text-xl font-bold text-white">Currently Pursuing a
+                                                Bachelor Degree in B.E Computer <br />  Engineering</h4>
+                                            <p className="text-slate-400">Trying to Gain More Knowledge by Improving
                                                 the Knowledge and Honing My Skills</p>
                                         </div>
                                         <div className="flex flex-wrap gap-4 text-sm font-medium">
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">calendar_today</span> 2024 - 2027
-                                            </span>
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
+                                            </LiquidGlassCard>
+                                            <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm" className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full">
                                                 <span className="material-symbols-outlined text-sm">grade</span> Current GPA 7.50%
-                                            </span>
+                                            </LiquidGlassCard>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </LiquidGlassCard>
 
                             {/* 2. Decorative 3D Tile (Small) */}
-                            <div
-                                className="md:col-span-1 md:row-span-1 glass-card rounded-xl p-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-primary/10 to-transparent border-primary/30">
+                            <LiquidGlassCard draggable={false}
+                                className="md:col-span-1 md:row-span-1 rounded-xl p-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-primary/10 to-transparent border-primary/30">
                                 <div
-                                    className="w-24 h-24 mb-4 flex items-center justify-center bg-primary/20 rounded-full shadow-[0_0_30px_rgba(158,31,249,0.3)] border border-primary/40 pulse-neon mb-2">
+                                    className="w-24 h-24 mb-4 flex items-center justify-center bg-primary/20 rounded-full shadow-[0_0_30px_rgba(158,31,249,0.3)] border border-primary/40 pulse-neon">
                                     <img src="https://img.icons8.com/?size=100&id=wogrNmTvt9qn&format=png&color=000000" alt="history_edu" className="w-14 h-14 object-contain" />
                                 </div>
                                 <h4 className="text-lg font-bold dark:text-white">Lifelong Learning</h4>
                                 <p className="text-xs text-[#ae9bbb] mt-2">Continuously upgrading my knowledge and skills.
                                 </p>
-                            </div>
+                            </LiquidGlassCard>
                             {/* 3. Relevant Coursework Tile (Medium) */}
-                            <div className="md:col-span-1 md:row-span-2 glass-card rounded-xl p-6 flex flex-col">
+                            <LiquidGlassCard draggable={false} className="md:col-span-1 md:row-span-2  rounded-xl p-6 flex flex-col">
                                 <div className="flex items-center gap-2 mb-4">
                                     <span className="material-symbols-outlined text-primary">menu_book</span>
                                     <h4 className="text-lg font-bold dark:text-white">Relevant Courses</h4>
                                 </div>
                                 <div className="grid grid-cols-1 gap-3 overflow-y-auto pr-2 custom-scrollbar">
-                                    <div
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">Python</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">HTML</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">JavaScript</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">React</span>
                                         <span className="text-xs font-bold text-primary">Currently Learning</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">MongoDB</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">Prompt Engineering</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">Node.js</span>
                                         <span className="text-xs font-bold text-primary">Currently Learning</span>
-                                    </div>
-                                    <div
+                                    </LiquidGlassCard>
+                                    <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                         className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-[#4a3a55] bg-slate-50 dark:bg-[#221b27]">
                                         <span className="text-sm font-medium">Express.js</span>
                                         <span className="text-xs font-bold text-primary">Currently Learning</span>
-                                    </div>
+                                    </LiquidGlassCard>
                                 </div>
-                            </div>
+                            </LiquidGlassCard>
                             {/* 4. Certifications Card (Medium) */}
-                            <div
-                                className="md:col-span-2 md:row-span-2 glass-card rounded-xl p-8 flex flex-col justify-between group overflow-hidden">
+                            <LiquidGlassCard draggable={false}
+                                className="md:col-span-2 md:row-span-2 rounded-xl p-8 flex flex-col justify-between group overflow-hidden">
                                 <div className="relative z-10">
                                     <div className="flex items-center justify-between mb-6">
                                         <div className="flex items-center gap-3">
@@ -500,7 +517,7 @@ const Education = () => {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         {/* Certification Badge 1 */}
-                                        <div
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                             className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group hover:-translate-y-1 hover:border-primary/50">
                                             <div
                                                 className="w-12 h-12 flex-shrink-0 bg-white rounded-md flex items-center justify-center p-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -511,9 +528,9 @@ const Education = () => {
                                                 <p className="text-sm font-bold">HTML Certification</p>
                                                 <p className="text-xs text-[#ae9bbb]">Great Learning • 2023</p>
                                             </div>
-                                        </div>
+                                        </LiquidGlassCard>
                                         {/* Certification Badge 2 */}
-                                        <div
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                             className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group hover:-translate-y-1 hover:border-primary/50">
                                             <div
                                                 className="w-12 h-12 flex-shrink-0 bg-white rounded-md flex items-center justify-center p-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -524,9 +541,9 @@ const Education = () => {
                                                 <p className="text-sm font-bold">CSS Certification</p>
                                                 <p className="text-xs text-[#ae9bbb]">Great Learning • 2023</p>
                                             </div>
-                                        </div>
+                                        </LiquidGlassCard>
                                         {/* Certification Badge 3 */}
-                                        <div
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                             className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group hover:-translate-y-1 hover:border-primary/50">
                                             <div
                                                 className="w-12 h-12 flex-shrink-0 bg-white rounded-md flex items-center justify-center p-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -537,9 +554,9 @@ const Education = () => {
                                                 <p className="text-sm font-bold">Machine Learning</p>
                                                 <p className="text-xs text-[#ae9bbb]">AcmeGrade • 2023</p>
                                             </div>
-                                        </div>
+                                        </LiquidGlassCard>
                                         {/* Certification Badge 4 */}
-                                        <div
+                                        <LiquidGlassCard draggable={false} glowIntensity="sm" shadowIntensity="sm"
                                             className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group hover:-translate-y-1 hover:border-primary/50">
                                             <div
                                                 className="w-12 h-12 flex-shrink-0 bg-white rounded-md flex items-center justify-center p-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -550,14 +567,19 @@ const Education = () => {
                                                 <p className="text-sm font-bold">MERN Stack Certification</p>
                                                 <p className="text-xs text-[#ae9bbb]">MainCrafts Technology • 2026</p>
                                             </div>
-                                        </div>
+                                        </LiquidGlassCard>
                                     </div>
                                 </div>
-                            </div>
+                            </LiquidGlassCard>
 
                             {/* 5. CV Card */}
-                            <a href="https://github.com/sudo-141/Resume/blob/main/Prasad%20CV.pdf"
-                                className="md:col-span-1 md:row-span-2 glass-card rounded-xl p-8 flex flex-col items-center justify-center text-center group relative overflow-hidden transition-all hover:-translate-y-1">
+                            <LiquidGlassCard
+                                as="a"
+                                draggable={false}
+                                href="https://github.com/sudo-141/Resume/blob/main/Prasad%20CV.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="md:col-span-1 md:row-span-2 rounded-xl p-8 flex flex-col items-center justify-center text-center group relative overflow-hidden transition-all hover:-translate-y-1">
                                 <div
                                     className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity">
                                 </div>
@@ -576,7 +598,7 @@ const Education = () => {
                                     <span>View Resume</span>
                                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
                                 </div>
-                            </a>
+                            </LiquidGlassCard>
                         </div>
                     </div>
                 </main >
@@ -584,7 +606,7 @@ const Education = () => {
                 {/* Footer Section */}
                 <footer className="py-12 px-6 border-t border-white/5">
                     <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-                        <p className="text-slate-500 text-sm text-center md:text-left">© 2024 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
+                        <p className="text-slate-500 text-sm text-center md:text-left">© 2026 Prasad Portfolio. Designed for the web. All Rights Reserved.</p>
                         <div className="flex gap-6 text-slate-500 text-sm">
                             <a className="hover:text-white transition-colors" href="https://www.linkedin.com/in/prasad-mahamuni-8ab9a1286/">LinkedIn</a>
                             <a className="hover:text-white transition-colors" href="https://github.com/sudo-141/">GitHub</a>
